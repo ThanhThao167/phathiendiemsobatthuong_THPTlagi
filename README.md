@@ -1,6 +1,6 @@
 <img src="hinh/logo.webp" alt="Logo Trường THPT La Gi" width="140">
 
-# Phát hiện bất thường trong dữ liệu điểm học sinh bằng Python
+# Xây dựng ứng dụng Python phát hiện và cảnh báo điểm số bất thường
 
 **Trường THPT La Gi – Sở Giáo dục và Đào tạo Lâm Đồng**
 Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** và cô **Trương Ngọc Đan Thanh** · Liên hệ: khoatrieu0988@gmail.com
@@ -51,5 +51,5 @@ python -m pytest -q              # kiểm thử (cần pip install pytest)
 
 ## Tham khảo
 
-Kế thừa tiêu chí Z-score và độ lệch cá biệt từ SKKN cùng tên của cô Nguyễn Thị Thanh Thảo, Trường THPT Marie Curie:
+Kế thừa tiêu chí Z-score và độ lệch cá biệt từ SKKN “Phát hiện bất thường trong dữ liệu điểm học sinh bằng Python” của cô Nguyễn Thị Thanh Thảo, Trường THPT Marie Curie:
 https://github.com/ThanhThao167/Phathiendiemsobatthuong

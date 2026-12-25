@@ -34,7 +34,7 @@ CSS = """<style>
 .dau .so{font-size:15px;font-weight:500;color:#cfdef5}
 .dau .truong{font-size:20px;font-weight:700;letter-spacing:.02em;margin-top:2px}
 .dau h1{font-size:33px;line-height:1.28;font-weight:800;color:#fff;margin:14px 0 14px;padding:0;text-wrap:balance}
-.dau .tg{font-size:16px;line-height:1.6;color:#e6eefb}.dau .tg b{color:#fff;white-space:nowrap}.dau a{color:#ffd67a}
+.dau .tg{font-size:16px;line-height:1.6;color:#e6eefb}.dau .tg b{color:#fff;white-space:nowrap}.dau .ten2{font-size:18px;margin:2px 0 6px}.dau a{color:#ffd67a}
 .dau>div{flex:1 1 auto;min-width:0}.dau .logo{flex:0 0 152px;width:152px;height:auto}.dau .cong{flex:0 0 310px;width:310px}
 
 /* thẻ nội dung */
@@ -156,10 +156,18 @@ def _logo() -> str:
     return f'<img class="logo" alt="Logo Trường THPT La Gi" src="data:image/webp;base64,{base64.b64encode(du_lieu).decode()}">'
 
 
-def dau_trang(so_gd: str, truong: str, tac_gia: tuple[str, str], email: str) -> str:
+def _giu_tu_ghep(ten: str) -> str:
+    """Nối từ ghép bằng khoảng trắng không ngắt để tiêu đề không bị tách giữa “cảnh” và “báo”."""
+    for t in ("Xây dựng", "ứng dụng", "phát hiện", "cảnh báo", "điểm số", "bất thường"):
+        ten = ten.replace(t, t.replace(" ", "\u00a0"))
+    return ten
+
+
+def dau_trang(so_gd: str, truong: str, ten_de_tai: str, tac_gia: tuple[str, str], email: str) -> str:
     return (f'<div class="dau">{_logo()}<div><div class="so">{so_gd}</div><div class="truong">{truong.upper()}</div>'
-            f"<h1>Phát hiện bất thường trong dữ liệu điểm học sinh</h1>"
-            f'<div class="tg">Sáng kiến kinh nghiệm của cô <b>{tac_gia[0]}</b> và cô <b>{tac_gia[1]}</b><br>'
+            f"<h1>{_giu_tu_ghep(ten_de_tai)}</h1>"
+            f'<div class="tg">Sáng kiến kinh nghiệm của:<div class="ten2">'
+            + "".join(f"<div>Cô <b>{t}</b></div>" for t in tac_gia) + "</div>"
             f'Liên hệ: <a href="mailto:{email}">{email}</a></div></div>{_duong_cong()}</div>')
 
 

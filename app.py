@@ -1,4 +1,4 @@
-"""Phát hiện bất thường trong dữ liệu điểm học sinh – Trường THPT La Gi."""
+"""Xây dựng ứng dụng Python phát hiện và cảnh báo điểm số bất thường – Trường THPT La Gi."""
 from __future__ import annotations
 
 import hashlib
@@ -19,12 +19,12 @@ TRUONG = "Trường THPT La Gi"
 SO_GD = "Sở Giáo dục và Đào tạo Lâm Đồng"
 TAC_GIA = ("Triệu Thị Kim Khoa", "Trương Ngọc Đan Thanh")
 EMAIL = "khoatrieu0988@gmail.com"
-TEN_DE_TAI = "Phát hiện bất thường trong dữ liệu điểm học sinh bằng Python"
+TEN_DE_TAI = "Xây dựng ứng dụng Python phát hiện và cảnh báo điểm số bất thường"
 MAU = Path(__file__).parent / "data_mau"
 TEP_DEMO = "Mau_TinHoc_HK1.xlsx"
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
-st.set_page_config(page_title=f"Phát hiện điểm bất thường – {TRUONG}", page_icon=str(Path(__file__).parent / "hinh" / "icon.png"), layout="wide")
+st.set_page_config(page_title=f"{TEN_DE_TAI} – {TRUONG}", page_icon=str(Path(__file__).parent / "hinh" / "icon.png"), layout="wide")
 
 
 def doc_co_nho(ham, data: bytes, ten: str):
@@ -42,7 +42,7 @@ def bat_demo(bat: bool):
 
 # ------------------------------------------------------------------ đầu trang
 st.html(gd.CSS)
-st.html(gd.dau_trang(SO_GD, TRUONG, TAC_GIA, EMAIL))
+st.html(gd.dau_trang(SO_GD, TRUONG, TEN_DE_TAI, TAC_GIA, EMAIL))
 
 # ------------------------------------------------------------------ tải bảng điểm
 trai, phai = st.columns([3, 2], gap="medium")
