@@ -23,7 +23,7 @@ Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** và cô **Trươ
 | 🟡 Theo dõi | \|Z\| vượt ngưỡng đang chọn (mặc định 3) so với lớp và lệch từ 1,5 điểm; lệch từ 3 điểm so với các cột còn lại của em; thường xuyên và định kỳ chênh từ 2,5 điểm |
 | 🔴 Sửa dữ liệu | Ô điểm không phải số; quá một chữ số thập phân; ĐTB sai công thức; không khớp danh sách trường |
 
-Điểm bất thường là dấu hiệu gợi ý, không phải kết luận về học lực hay tâm lí của học sinh. Giáo viên là người tìm hiểu và quyết định.
+Điểm bất thường có thể do giáo viên nhập nhầm (ví dụ 8 thành 4, vẫn nằm trong thang 0–10) hoặc do học sinh đang gặp khó khăn. Đây là dấu hiệu gợi ý, không phải kết luận về học lực hay tâm lí của học sinh. Giáo viên là người tìm hiểu và quyết định.
 
 ## Chạy trên máy tính
 

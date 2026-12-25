@@ -32,8 +32,8 @@ TX_DK = "Thường xuyên và định kỳ chênh nhau"
 NHOM_B = [NGOAI_THANG, O_CHU, LE_HAI, SAI_DTB, TRUNG_MA, LECH_DS, THIEU, DIEM_0]
 NHOM_A = [KHAC_LOP, KHAC_MINH, TX_DK]
 
-HOI_THAM = "Xem lại bài; nếu điểm đúng thì hỏi thăm em, tìm hiểu lý do và hỗ trợ."
-KHEN = "Xem lại bài; nếu điểm đúng thì ghi nhận, động viên em."
+HOI_THAM = "Xem lại bài; nếu nhập nhầm thì sửa điểm, nếu điểm đúng thì hỏi thăm em, tìm hiểu lý do và hỗ trợ."
+KHEN = "Xem lại bài; nếu nhập nhầm thì sửa điểm, nếu điểm đúng thì ghi nhận, động viên em."
 
 COT_KQ = ["idx", "Mon", "Lop", "STT", "MaHS", "HoTen", "Cot", "GiaTri", "Loai", "MucDo", "GiaiThich", "GoiY"]
 
