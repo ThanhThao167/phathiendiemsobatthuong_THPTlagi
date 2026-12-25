@@ -1,0 +1,13 @@
+# Không đưa bảng điểm và danh sách học sinh thật lên GitHub.
+# Chỉ các tệp mô phỏng trong data_mau/ được phép.
+*.xls
+*.xlsx
+*.csv
+!data_mau/*.xlsx
+!data_mau/*.csv
+
+__pycache__/
+*.pyc
+.venv/
+.streamlit/secrets.toml
+.pytest_cache/

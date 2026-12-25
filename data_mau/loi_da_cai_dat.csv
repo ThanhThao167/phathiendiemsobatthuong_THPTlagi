@@ -1,0 +1,37 @@
+﻿Mon,Lop,STT,Cot,LoiCaiDat
+Tin học,10B7,5,GK,Gõ nhầm chữ số (lệch từ 4 điểm)
+Tin học,10B8,45,GK,Điểm có 2 chữ số thập phân
+Tin học,12B3,18,GK,"Gõ mất dấu phẩy (7,5 thành 75)"
+Tin học,12B8,6,GK,Thiếu một cột điểm
+Tin học,10B7,49,TX – GK/CK,"Thường xuyên cao, định kỳ thấp hẳn"
+Tin học,10B8,47,TX3,Điểm 0
+Tin học,12B3,37,ĐTB,ĐTB sai công thức
+Tin học,12B8,2,TX3,Ô điểm chứa chữ hoặc gõ sai số
+Tin học,10B7,40,Mã HS,Trùng mã học sinh
+Toán,10A1,9,TX – GK/CK,"Thường xuyên cao, định kỳ thấp hẳn"
+Toán,11A1,7,Mã HS,Trùng mã học sinh
+Toán,12A1,34,GK,"Gõ mất dấu phẩy (7,5 thành 75)"
+Toán,10A1,20,CK,Gõ nhầm chữ số (lệch từ 4 điểm)
+Toán,11A1,12,TX3,Ô điểm chứa chữ hoặc gõ sai số
+Toán,12A1,37,TX3,Điểm 0
+Toán,10A1,41,ĐTB,ĐTB sai công thức
+Toán,11A1,14,GK,Điểm có 2 chữ số thập phân
+Toán,12A1,6,TX1,Thiếu một cột điểm
+Ngữ văn,10B7,28,GK,Điểm có 2 chữ số thập phân
+Ngữ văn,11B1,32,TX3,Điểm 0
+Ngữ văn,12B3,20,TX3,Ô điểm chứa chữ hoặc gõ sai số
+Ngữ văn,10B7,35,TX3,Gõ nhầm chữ số (lệch từ 4 điểm)
+Ngữ văn,11B1,42,ĐTB,ĐTB sai công thức
+Ngữ văn,12B3,16,TX – GK/CK,"Thường xuyên cao, định kỳ thấp hẳn"
+Ngữ văn,10B7,8,Mã HS,Trùng mã học sinh
+Ngữ văn,11B1,34,TX1,Thiếu một cột điểm
+Ngữ văn,12B3,2,GK,"Gõ mất dấu phẩy (7,5 thành 75)"
+Tiếng Anh,10A1,24,TX2,Điểm 0
+Tiếng Anh,11B3,13,TX3,Gõ nhầm chữ số (lệch từ 4 điểm)
+Tiếng Anh,12A1,16,ĐTB,ĐTB sai công thức
+Tiếng Anh,10A1,8,Mã HS,Trùng mã học sinh
+Tiếng Anh,11B3,27,GK,Điểm có 2 chữ số thập phân
+Tiếng Anh,12A1,26,GK,"Gõ mất dấu phẩy (7,5 thành 75)"
+Tiếng Anh,10A1,5,GK,Thiếu một cột điểm
+Tiếng Anh,11B3,34,TX – GK/CK,"Thường xuyên cao, định kỳ thấp hẳn"
+Tiếng Anh,12A1,36,TX1,Ô điểm chứa chữ hoặc gõ sai số

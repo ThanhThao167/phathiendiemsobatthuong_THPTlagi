@@ -1,0 +1,54 @@
+# Phát hiện bất thường trong dữ liệu điểm học sinh bằng Python
+
+**Trường THPT La Gi – Sở Giáo dục và Đào tạo Lâm Đồng**
+Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** · Liên hệ: khoatrieu0988@gmail.com
+
+Ứng dụng web giúp giáo viên bộ môn tải lên bảng điểm của mình và thấy ngay điểm bất thường của từng lớp.
+
+## Chức năng
+
+- Đọc trực tiếp biểu mẫu nhập điểm của trường (`.xls`, `.xlsx`, `.csv`), mỗi lớp một sheet, nhiều tệp cùng lúc. Cột "Mã học sinh" có thể để ẩn hoặc không có.
+- **Tình hình từng lớp**: số em cần xem lại và số em còn thiếu điểm ở mỗi lớp.
+- **Cần xem lại**: danh sách xếp theo ba mức, có lý do bằng lời và biểu đồ riêng của từng em.
+- **Còn thiếu điểm**: em nào thiếu cột nào trong khi từ nửa lớp trở lên đã có điểm.
+- **Bảng điểm tô màu**, biểu đồ, so sánh các lớp, báo cáo Excel.
+- Đối chiếu với danh sách toàn trường (không bắt buộc); ẩn họ tên và mã khi trình chiếu.
+
+## Tiêu chí
+
+| Mức | Dấu hiệu |
+|---|---|
+| 🔴 Cần sửa | Điểm ngoài 0–10; gõ sai dạng số; quá một chữ số thập phân; ĐTB sai công thức; trùng mã; không khớp danh sách trường |
+| 🟠 Nên kiểm tra | Thiếu điểm so với lớp; điểm 0; điểm rất khác lạ |
+| 🟡 Theo dõi | \|Z\| > 3 so với lớp (và lệch từ 1,5 điểm); lệch từ 3 điểm so với các cột còn lại của em; thường xuyên và định kỳ chênh từ 2,5 điểm |
+
+Điểm bất thường không có nghĩa là điểm sai. Giáo viên là người quyết định cuối cùng.
+
+## Chạy trên máy tính
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Đưa lên Streamlit Community Cloud
+
+1. Đăng nhập https://share.streamlit.io bằng tài khoản GitHub.
+2. Chọn **Create app**, chọn kho mã này, nhánh `main`, tệp chính `app.py`.
+3. Bấm **Deploy** và chờ vài phút.
+
+## Dữ liệu
+
+Mọi tệp trong `data_mau/` là **dữ liệu mô phỏng**: họ tên, mã học sinh (bắt đầu bằng 99), ngày sinh và điểm đều do máy sinh.
+`loi_da_cai_dat.csv` ghi vị trí các lỗi đã cài để kiểm chứng. **Không đưa bảng điểm thật lên GitHub**; `.gitignore` đã chặn sẵn tệp Excel và CSV ngoài `data_mau/`.
+
+```bash
+python cong_cu/sinh_du_lieu.py   # sinh lại dữ liệu mẫu
+python cong_cu/danh_gia.py       # đo tỉ lệ tìm thấy lỗi
+python -m pytest -q              # kiểm thử (cần pip install pytest)
+```
+
+## Tham khảo
+
+Kế thừa tiêu chí Z-score và độ lệch cá biệt từ SKKN cùng tên của cô Nguyễn Thị Thanh Thảo, Trường THPT Marie Curie:
+https://github.com/ThanhThao167/Phathiendiemsobatthuong
