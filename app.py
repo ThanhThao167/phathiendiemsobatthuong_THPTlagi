@@ -123,7 +123,7 @@ tab_lop, tab_chung = st.tabs([":material/person_search: Xem từng lớp", f":ma
 # ------------------------------------------------------------------ 1. từng lớp
 with tab_lop:
     a, b = st.columns([3, 2], gap="large")
-    lop = a.segmented_control("Chọn lớp", cac_lop, default=cac_lop[0], required=True, key=f"lop_{mon}") or cac_lop[0]
+    lop = a.segmented_control("Chọn lớp", cac_lop, default=cac_lop[0], required=True, wrap=True, key=f"lop_{mon}") or cac_lop[0]
     z = b.slider("Ngưỡng Z-score", 1.5, 4.0, 3.0, 0.5,
                  help="Điểm cách trung bình lớp quá số độ lệch chuẩn này thì được nhắc. Kéo sang trái để nhắc nhiều hơn.")
     b.caption("Kéo sang trái: nhắc nhiều hơn. Kéo sang phải: chỉ nhắc điểm rất khác lạ.")
