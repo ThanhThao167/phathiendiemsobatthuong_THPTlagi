@@ -48,8 +48,3 @@ python cong_cu/sinh_du_lieu.py   # sinh lại dữ liệu mẫu
 python cong_cu/danh_gia.py       # đo tỉ lệ tìm thấy lỗi
 python -m pytest -q              # kiểm thử (cần pip install pytest)
 ```
-
-## Tham khảo
-
-Kế thừa tiêu chí Z-score và độ lệch cá biệt từ SKKN “Phát hiện bất thường trong dữ liệu điểm học sinh bằng Python” của cô Nguyễn Thị Thanh Thảo, Trường THPT Marie Curie:
-https://github.com/ThanhThao167/Phathiendiemsobatthuong
