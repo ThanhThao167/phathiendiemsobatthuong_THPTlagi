@@ -8,17 +8,17 @@ import plotly.graph_objects as go
 from .phathien import (CAN_SUA, DIEM_0, KHAC_LOP, KHAC_MINH, MUC_DO, NEN_KT, THEO_DOI, TX_DK, so,
                        xep_muc)
 
-MAU_MUC = {CAN_SUA: "#dc3c3d", NEN_KT: "#f18a59", THEO_DOI: "#fbb315"}
-XANH, CHU, LUOI = "#257de0", "#1f2937", "#e8ebef"
+MAU_MUC = {CAN_SUA: "#c62828", NEN_KT: "#e8703a", THEO_DOI: "#f2b01e"}
+XANH, CAM, CHU, LUOI = "#1f5fbf", "#b4541f", "#16243a", "#cfd9e6"
 MUC_HT = ["Tốt", "Khá", "Đạt", "Chưa đạt"]
-MAU_HT = {"Tốt": "#0f4a96", "Khá": "#338ced", "Đạt": "#9dc8f7", "Chưa đạt": "#f47230"}
+MAU_HT = {"Tốt": "#102e78", "Khá": "#2f6fc4", "Đạt": "#a9c8ee", "Chưa đạt": "#d9480f"}
 CAU_HINH = {"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"]}
 
 
 def _khung(fig: go.Figure, cao: int, **kw) -> go.Figure:
     fig.update_layout(
         height=cao, margin=dict(l=10, r=20, t=10, b=10), paper_bgcolor="white", plot_bgcolor="white",
-        font=dict(family="Source Sans Pro, Segoe UI, sans-serif", size=14, color=CHU),
+        font=dict(family="Be Vietnam Pro, Segoe UI, sans-serif", size=15, color=CHU),
         legend=dict(traceorder="normal", orientation="h", y=1.02, yanchor="bottom", x=0, title=None),
         hoverlabel=dict(bgcolor="white", font_size=14), separators=",.", bargap=0.35,
     )
@@ -36,7 +36,7 @@ def xep_loai_lop(df: pd.DataFrame, cac_lop: list[str]) -> go.Figure:
     for m in MUC_HT:
         fig.add_bar(y=cac_lop, x=pt[m], name=m, orientation="h", marker=dict(color=MAU_HT[m], line=dict(color="white", width=2)),
                     text=[f"{p:.0f}%" if p >= 6 else "" for p in pt[m]], textposition="inside", insidetextanchor="middle", textangle=0,
-                    textfont=dict(color="white" if m in ("Tốt",) else CHU), customdata=t[m],
+                    textfont=dict(color="white" if m != "Đạt" else CHU), customdata=t[m],
                     hovertemplate="Lớp %{y}<br>" + m + ": %{customdata} học sinh (%{x:.1f}%)<extra></extra>")
     _khung(fig, 110 + 44 * len(cac_lop), barmode="stack")
     fig.update_xaxes(title="Tỉ lệ học sinh (%)", range=[0, 100])
@@ -48,13 +48,26 @@ def tb_theo_lop(df: pd.DataFrame, cot: str, cac_lop: list[str]) -> go.Figure:
     """Mỗi lớp một cột ngang; đường đứt là trung bình chung của các lớp."""
     v = df[df[cot].between(0, 10)]
     tb = v.groupby("Lop")[cot].mean().reindex(cac_lop)
+    chung = v[cot].mean() if len(v) else np.nan
+    nhieu = len(cac_lop) > 1 and len(v) > 0
+
+    def do_lech(x):
+        return 0 if pd.isna(x) else round(round(x, 1) - round(chung, 1), 1)
+
+    def chu(x):
+        if pd.isna(x):
+            return ""
+        lech = do_lech(x)
+        them = "" if not nhieu else " (bằng mức chung)" if lech == 0 else f" ({'cao' if lech > 0 else 'thấp'} hơn {so(abs(lech))})"
+        return f"<b>{x:.1f}</b>".replace(".", ",") + them
+
     fig = go.Figure(go.Bar(
-        y=cac_lop, x=tb, orientation="h", marker_color=XANH, text=["" if pd.isna(x) else f"<b>{x:.1f}</b>".replace(".", ",") for x in tb],
-        textposition="inside", insidetextanchor="middle", textangle=0, textfont=dict(size=17, color="white"), hovertemplate="Lớp %{y}: %{x:.2f}<extra></extra>"))
-    if len(cac_lop) > 1 and len(v):
-        chung = v[cot].mean()
-        fig.add_vline(x=chung, line=dict(color=CHU, width=2, dash="dash"),
-                      annotation=dict(text=f"Trung bình chung {chung:.1f}".replace(".", ","), yanchor="bottom", y=1, showarrow=False))
+        y=cac_lop, x=tb, orientation="h", marker_color=[CAM if do_lech(x) < 0 else XANH if do_lech(x) > 0 or not nhieu else "#5d6f88" for x in tb], text=[chu(x) for x in tb],
+        textposition="inside", insidetextanchor="start", textangle=0, textfont=dict(size=17, color="white"), hovertemplate="Lớp %{y}: %{x:.2f}<extra></extra>"))
+    if nhieu:
+        fig.add_vline(x=chung, line=dict(color=CHU, width=2.5, dash="dash"),
+                      annotation=dict(text=f"<b>Trung bình chung {chung:.1f}</b>".replace(".", ","), yanchor="bottom", y=1, showarrow=False,
+                                      xanchor="right" if chung > 5 else "left"))
     _khung(fig, 80 + 48 * len(cac_lop), margin=dict(l=10, r=20, t=34, b=10))
     fig.update_xaxes(range=[0, 10.6], dtick=2)
     fig.update_yaxes(autorange="reversed", showgrid=False, type="category", tickfont_size=15)
@@ -99,7 +112,7 @@ def diem_khac_la(g: pd.DataFrame, dh: pd.DataFrame, cots: list[str]) -> go.Figur
             fig.add_bar(y=[i - 0.19 for i in k], x=[ds[i]["diem"] for i in k], name=f"Điểm cần xem lại ({m.lower()})", marker_color=MAU_MUC[m],
                         text=[f"<b>{ds[i]['cot']}: {so(round(ds[i]['diem'], 1))}</b>" for i in k],
                         textposition=["inside" if ds[i]["diem"] >= 2.5 else "outside" for i in k], hoverinfo="skip", **chu)
-    fig.add_bar(y=[i + 0.19 for i in y], x=[d["moc"] for d in ds], name="Mức để so sánh", marker_color="#d5dae1",
+    fig.add_bar(y=[i + 0.19 for i in y], x=[d["moc"] for d in ds], name="Mức để so sánh", marker_color="#c3ccd8",
                 text=[f"{d['ten_moc']}: {so(round(d['moc'], 1))}" for d in ds],
                 textposition=["inside" if d["moc"] >= 4 else "outside" for d in ds], hoverinfo="skip", **chu)
     for i, d in enumerate(ds):

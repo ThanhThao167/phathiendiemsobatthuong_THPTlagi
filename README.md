@@ -1,3 +1,5 @@
+<img src="hinh/logo.webp" alt="Logo Trường THPT La Gi" width="140">
+
 # Phát hiện bất thường trong dữ liệu điểm học sinh bằng Python
 
 **Trường THPT La Gi – Sở Giáo dục và Đào tạo Lâm Đồng**

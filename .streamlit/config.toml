@@ -1,12 +1,14 @@
 [theme]
 base = "light"
-primaryColor = "#1757ac"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f3f6fa"
-textColor = "#1f2937"
-borderColor = "#dbe2ea"
+font = "'Be Vietnam Pro':https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+primaryColor = "#102e78"
+backgroundColor = "#e8eef7"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#16243a"
+borderColor = "#b9c7da"
 baseRadius = "0.6rem"
-baseFontSize = 17
+baseFontSize = 16
+showWidgetBorder = true
 
 [server]
 maxUploadSize = 20
