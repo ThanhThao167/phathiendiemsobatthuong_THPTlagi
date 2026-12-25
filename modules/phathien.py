@@ -6,6 +6,7 @@ Nhóm B - điểm khác lạ: dựa vào thống kê, chỉ là gợi ý để g
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 
 import numpy as np
@@ -265,6 +266,20 @@ def con_thieu(df: pd.DataFrame, dh: pd.DataFrame) -> pd.DataFrame:
             "LopDaCo": "; ".join(f"{c}: {int(g[c].notna().sum())}/{si_so[(r.Mon, r.Lop)]} em" for c in cots),
         })
     return pd.DataFrame(kq, columns=["idx", "Mon", "Lop", "STT", "MaHS", "HoTen", "CotThieu", "SoCot", "LopDaCo"])
+
+
+def khoi_cua(lop: str) -> str:
+    """Khối lấy từ tên lớp: 10B7 → "10", 6A1 → "6". Không nhận ra thì trả về chuỗi rỗng."""
+    m = re.search(r"(?<!\d)(1[0-2]|[6-9])(?!\d)", str(lop))
+    return m.group(1) if m else ""
+
+
+def gom_khoi(cac_lop: list[str]) -> dict[str, list[str]]:
+    """Gom lớp theo khối, khối nhỏ trước, giữ thứ tự lớp trong tệp. Chỉ so sánh các lớp cùng khối với nhau."""
+    kq: dict[str, list[str]] = {}
+    for l in sorted(cac_lop, key=lambda l: int(khoi_cua(l) or 99)):
+        kq.setdefault(khoi_cua(l), []).append(l)
+    return kq
 
 
 def tinh_hinh_lop(df: pd.DataFrame, dh: pd.DataFrame) -> pd.DataFrame:

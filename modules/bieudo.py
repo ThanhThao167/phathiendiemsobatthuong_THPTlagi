@@ -45,7 +45,7 @@ def xep_loai_lop(df: pd.DataFrame, cac_lop: list[str]) -> go.Figure:
 
 
 def tb_theo_lop(df: pd.DataFrame, cot: str, cac_lop: list[str]) -> go.Figure:
-    """Mỗi lớp một cột ngang; đường đứt là trung bình chung của các lớp."""
+    """Các lớp cùng khối, mỗi lớp một cột ngang; đường đứt là trung bình của khối."""
     v = df[df[cot].between(0, 10)]
     tb = v.groupby("Lop")[cot].mean().reindex(cac_lop)
     chung = v[cot].mean() if len(v) else np.nan
@@ -58,7 +58,7 @@ def tb_theo_lop(df: pd.DataFrame, cot: str, cac_lop: list[str]) -> go.Figure:
         if pd.isna(x):
             return ""
         lech = do_lech(x)
-        them = "" if not nhieu else " (bằng mức chung)" if lech == 0 else f" ({'cao' if lech > 0 else 'thấp'} hơn {so(abs(lech))})"
+        them = "" if not nhieu else " (bằng mức khối)" if lech == 0 else f" ({'cao' if lech > 0 else 'thấp'} hơn {so(abs(lech))})"
         return f"<b>{x:.1f}</b>".replace(".", ",") + them
 
     fig = go.Figure(go.Bar(
@@ -66,7 +66,7 @@ def tb_theo_lop(df: pd.DataFrame, cot: str, cac_lop: list[str]) -> go.Figure:
         textposition="inside", insidetextanchor="start", textangle=0, textfont=dict(size=17, color="white"), hovertemplate="Lớp %{y}: %{x:.2f}<extra></extra>"))
     if nhieu:
         fig.add_vline(x=chung, line=dict(color=CHU, width=2.5, dash="dash"),
-                      annotation=dict(text=f"<b>Trung bình chung {chung:.1f}</b>".replace(".", ","), yanchor="bottom", y=1, showarrow=False,
+                      annotation=dict(text=f"<b>Trung bình khối {chung:.1f}</b>".replace(".", ","), yanchor="bottom", y=1, showarrow=False,
                                       xanchor="right" if chung > 5 else "left"))
     _khung(fig, 80 + 48 * len(cac_lop), margin=dict(l=10, r=20, t=34, b=10))
     fig.update_xaxes(range=[0, 10.6], dtick=2)

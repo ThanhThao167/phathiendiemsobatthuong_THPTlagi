@@ -11,7 +11,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from .docfile import cot_diem
-from .phathien import CAN_SUA, MUC_DO, NEN_KT, THEO_DOI, Nguong, con_thieu, so, theo_hoc_sinh, xep_muc
+from .phathien import CAN_SUA, MUC_DO, NEN_KT, THEO_DOI, Nguong, con_thieu, khoi_cua, so, theo_hoc_sinh, xep_muc
 
 NEN_MUC = {CAN_SUA: "F8C4C4", NEN_KT: "FBD8C6", THEO_DOI: "FDEBB9"}
 VIEN = Border(*[Side(style="thin", color="C9D1DA")] * 4)
@@ -114,10 +114,11 @@ def xuat_excel(df: pd.DataFrame, dh: pd.DataFrame, ng: Nguong, truong: str) -> b
     for (mon, lop), g in df.groupby(["Mon", "Lop"], sort=False):
         h = hs[(hs.Mon == mon) & (hs.Lop == lop)]
         x = g.DTB_tinh.map(xep_muc).value_counts()
-        dong.append([mon, lop, len(g), None if g.DTB_tinh.isna().all() else round(g.DTB_tinh.mean(), 2),
+        dong.append([mon, int(khoi_cua(lop) or 0) or None, lop, len(g), None if g.DTB_tinh.isna().all() else round(g.DTB_tinh.mean(), 2),
                      *[int(x.get(m, 0)) for m in ("Tốt", "Khá", "Đạt", "Chưa đạt")], *[int((h.MucDo == m).sum()) for m in MUC_DO]])
-    _bang(ws, 1, ["Môn", "Lớp", "Sĩ số", "TB lớp", "Tốt", "Khá", "Đạt", "Chưa đạt", *MUC_DO], dong, [14, 10, 9, 9, 9, 9, 9, 11, 13, 15, 13],
-          giua=range(2, 12))
+    dong.sort(key=lambda d: (d[0], d[1] or 99))  # xếp các lớp cùng khối cạnh nhau
+    _bang(ws, 1, ["Môn", "Khối", "Lớp", "Sĩ số", "TB lớp", "Tốt", "Khá", "Đạt", "Chưa đạt", *MUC_DO], dong, [14, 8, 10, 9, 9, 9, 9, 9, 11, 13, 15, 13],
+          giua=range(2, 13))
 
     ws = wb.create_sheet("Tieu chi")
     _bang(ws, 1, ["Tiêu chí", "Cách tính"], [

@@ -44,6 +44,12 @@ CSS = """<style>
   font-size:19px;font-weight:700;line-height:1.35}
 .td small{display:block;font-size:14.5px;font-weight:500;color:var(--phu);margin-top:3px;line-height:1.5}
 
+[class*="st-key-the_khoi"]{border:2px solid var(--navy)!important}
+[class*="st-key-the_khoi"] .td{background:var(--navy);color:#fff;font-size:23px;font-weight:800;border:0}
+[class*="st-key-the_khoi"] .td small{color:#d5e1f6;font-size:15px}
+.nho{font-size:17px;font-weight:700;color:var(--navy)}
+.ghi{background:var(--nhat);border-left:8px solid var(--navy);border-radius:10px;padding:12px 18px;font-size:16.5px;line-height:1.5;color:var(--chu)}
+
 /* nút */
 [data-testid=stButton] button,[data-testid=stDownloadButton] button{border:2px solid var(--navy);color:var(--navy);background:#fff;min-height:46px}
 [data-testid=stButton] button p,[data-testid=stDownloadButton] button p{font-weight:600}
@@ -204,7 +210,7 @@ def bang(cot: list[tuple[str, str]], dong: list[list], xep: bool = False, tong: 
     return f'<div class="bang{" xep" if xep else ""}" tabindex="0"><table><thead><tr>{dau}</tr></thead><tbody>{than}</tbody></table></div>'
 
 
-def so_sanh(cao: str, d_cao: str, thap: str, d_thap: str, chenh: str) -> str:
-    return (f'<div class="sosanh"><div style="--m:#1f5fbf"><span>Điểm trung bình cao nhất</span><b>{escape(cao)}</b><i>{d_cao} điểm</i></div>'
-            f'<div style="--m:#b4541f"><span>Điểm trung bình thấp nhất</span><b>{escape(thap)}</b><i>{d_thap} điểm</i></div>'
-            f'<div style="--m:#102e78"><span>Chênh lệch giữa hai lớp</span><b>{chenh}</b><i>điểm</i></div></div>')
+def so_sanh(cot: str, cao: str, d_cao: str, thap: str, d_thap: str, chenh: str) -> str:
+    return (f'<div class="sosanh"><div style="--m:#1f5fbf"><span>{cot} cao nhất khối</span><b>{escape(cao)}</b><i>{d_cao} điểm</i></div>'
+            f'<div style="--m:#b4541f"><span>{cot} thấp nhất khối</span><b>{escape(thap)}</b><i>{d_thap} điểm</i></div>'
+            f'<div style="--m:#102e78"><span>Chênh lệch trong khối</span><b>{chenh}</b><i>điểm</i></div></div>')

@@ -11,7 +11,7 @@ Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** và cô **Trươ
 
 - Đọc trực tiếp biểu mẫu nhập điểm của trường (`.xls`, `.xlsx`, `.csv`), mỗi lớp một sheet, nhiều tệp cùng lúc. Cột "Mã học sinh" có thể để ẩn hoặc không có.
 - **Xem từng lớp**: chọn lớp, chọn ngưỡng Z-score, thấy ngay các vấn đề của lớp, em còn thiếu điểm trong khi lớp đã có, biểu đồ và bảng điểm tô màu.
-- **Tổng hợp các lớp đang dạy**: so sánh điểm trung bình từng cột, tỉ lệ mức kết quả giữa các lớp.
+- **Tổng hợp các lớp đang dạy**: đánh giá riêng từng khối 10, 11, 12; mỗi lớp chỉ được so với các lớp cùng khối (điểm trung bình từng cột, tỉ lệ mức kết quả).
 - Báo cáo Excel, biểu mẫu trống và bảng điểm demo môn Tin học.
 - Đối chiếu với danh sách toàn trường (không bắt buộc); ẩn họ tên và mã khi trình chiếu.
 

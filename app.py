@@ -12,8 +12,8 @@ from modules import bieudo as bd
 from modules import giaodien as gd
 from modules.baocao import ban_do_mau, xuat_excel
 from modules.docfile import LoiDocTep, cot_diem, doc_bang_diem, doc_danh_sach, gop_bang
-from modules.phathien import (MUC_DO, Nguong, chuan_bi, con_thieu, nhan_xet_lop, phat_hien, so, theo_hoc_sinh,
-                              tinh_hinh_lop, vang_trong_bang)
+from modules.phathien import (MUC_DO, Nguong, chuan_bi, con_thieu, gom_khoi, khoi_cua, nhan_xet_lop, phat_hien, so,
+                              theo_hoc_sinh, tinh_hinh_lop, vang_trong_bang)
 
 TRUONG = "Trường THPT La Gi"
 SO_GD = "Sở Giáo dục và Đào tạo Lâm Đồng"
@@ -193,42 +193,56 @@ with tab_lop:
 
 # ------------------------------------------------------------------ 2. tổng hợp các lớp
 with tab_chung:
-    th = tinh_hinh_lop(df_mon, dh_mon)
-    tb = th.set_index("Lop").TB
-    if len(cac_lop) == 1:
-        st.info("Bảng điểm chỉ có một lớp. Tải thêm các lớp khác để so sánh.", icon=":material/info:")
-    elif tb.notna().any():
-        cao, thap = round(tb.max(), 1), round(tb.min(), 1)
-        st.html(gd.so_sanh(tb.idxmax(), so(cao), tb.idxmin(), so(thap), so(round(cao - thap, 1))))
+    cac_khoi = gom_khoi(cac_lop)
+    th = tinh_hinh_lop(df_mon, dh_mon).set_index("Lop", drop=False).loc[[l for ls in cac_khoi.values() for l in ls]]
+    with st.container(border=True, key="the_cot"):
+        st.html(gd.tieu_de("Đánh giá theo từng khối", "Mỗi lớp chỉ được so sánh với các lớp cùng khối, vì chương trình học và đề kiểm tra của các khối khác nhau."))
+        c3 = st.segmented_control("Cột điểm dùng để so sánh", ["ĐTB", *cots], default="ĐTB", required=True, wrap=True, key=f"tb_{mon}") or "ĐTB"
+    cot_ss = "DTB_tinh" if c3 == "ĐTB" else c3
 
-    cot_tb = [*cots, "DTB_tinh"]
-    tb_lop = pd.DataFrame({c: df_mon[df_mon[c].between(0, 10)].groupby("Lop")[c].mean() for c in cot_tb}).reindex(cac_lop)
-    chung = pd.Series({c: df_mon[c][df_mon[c].between(0, 10)].mean() for c in cot_tb})
-    bang_tb = pd.concat([tb_lop, chung.to_frame("Các lớp").T]).rename(columns={"DTB_tinh": "ĐTB"})
+    def bang_khoi(d: pd.DataFrame, lops: list[str]) -> str:
+        """Trung bình từng cột của các lớp trong khối, tô màu theo độ lệch so với trung bình khối."""
+        ten_cot, dong = {**{c: c for c in cots}, "DTB_tinh": "ĐTB"}, []
+        tb_khoi = {c: d[c][d[c].between(0, 10)].mean() for c in ten_cot}
+        chu = lambda v: "" if pd.isna(v) else f"{v:.1f}".replace(".", ",")  # noqa: E731
+        for l in lops:
+            o = []
+            for c in ten_cot:
+                v = d[c][(d.Lop == l) & d[c].between(0, 10)].mean()
+                x = round(round(v, 1) - round(tb_khoi[c], 1), 1)  # so theo số đã làm tròn để khớp với biểu đồ
+                mau_o = f"background:rgba({'31,95,191' if x > 0 else '208,117,63'},{min(0.2 + abs(x) * 0.45, 0.6):.2f})"
+                o.append((f"<b>{chu(v)}</b>", mau_o) if pd.notna(x) and abs(x) >= 0.1 else chu(v))
+            dong.append([escape(str(l)), *o])
+        nhieu = len(lops) > 1
+        if nhieu:
+            dong.append(["Trung bình khối", *map(chu, tb_khoi.values())])
+        return gd.bang([("Lớp", "ten"), *((t, "g") for t in ten_cot.values())], dong, tong=nhieu)
 
-    def o_tb(l, c):
-        v = bang_tb.loc[l, c]
-        x = v - bang_tb.loc["Các lớp", c]
-        chu = "" if pd.isna(v) else f"{v:.1f}".replace(".", ",")
-        if l == "Các lớp" or pd.isna(x) or abs(x) < 0.1:
-            return chu
-        r = "31,95,191" if x > 0 else "208,117,63"
-        return f"<b>{chu}</b>", f"background:rgba({r},{min(0.2 + abs(x) * 0.45, 0.6):.2f})"
-
-    with st.container(border=True, key="the_tb"):
-        st.html(gd.tieu_de("Điểm trung bình từng cột của mỗi lớp", "Ô xanh cao hơn trung bình chung, ô cam thấp hơn. Màu càng đậm thì chênh càng nhiều."))
-        st.html(gd.bang([("Lớp", "ten"), *((c, "g") for c in bang_tb.columns)],
-                        [[escape(str(l)), *(o_tb(l, c) for c in bang_tb.columns)] for l in bang_tb.index], tong=True))
-
-    with st.container(border=True, key="the_sosanh"):
-        st.html(gd.tieu_de("So sánh điểm trung bình giữa các lớp", "Cột xanh cao hơn trung bình chung, cột cam thấp hơn, cột xám bằng mức chung."))
-        c3 = st.segmented_control("Cột điểm", ["ĐTB", *cots], default="ĐTB", required=True, wrap=True, key=f"tb_{mon}") or "ĐTB"
-        st.plotly_chart(bd.tb_theo_lop(df_mon, "DTB_tinh" if c3 == "ĐTB" else c3, cac_lop), config=bd.CAU_HINH, key="bd_tb", theme=None)
-
-    with st.container(border=True, key="the_muc"):
-        st.html(gd.tieu_de("Tỉ lệ các mức kết quả theo ĐTB", "Tốt từ 8,0 · Khá từ 6,5 · Đạt từ 5,0 · Chưa đạt dưới 5,0."
-                           + ("" if "CK" in cots else " ĐTB tạm tính khi chưa có điểm cuối kỳ.")))
-        st.plotly_chart(bd.xep_loai_lop(df_mon, cac_lop), config=bd.CAU_HINH, key="bd_xl", theme=None)
+    for khoi, lops in cac_khoi.items():
+        d = df_mon[df_mon.Lop.isin(lops)]
+        ten_khoi = f"Khối {khoi}" if khoi else "Các lớp chưa rõ khối"
+        with st.container(border=True, key=f"the_khoi_{khoi or 'khac'}"):
+            st.html(gd.tieu_de(ten_khoi, f"{len(lops)} lớp: {', '.join(map(str, lops))} · {len(d)} học sinh"))
+            tb = d[d[cot_ss].between(0, 10)].groupby("Lop")[cot_ss].mean().reindex(lops).dropna().round(1)
+            ten_so = "ĐTB" if c3 == "ĐTB" else f"Trung bình {c3}"
+            if len(lops) == 1:
+                st.html(f'<div class="ghi">{ten_khoi} chỉ có lớp <b>{escape(str(lops[0]))}</b> nên chưa có lớp cùng khối để so sánh.</div>')
+            elif len(tb) > 1 and tb.max() == tb.min():
+                st.html(f'<div class="ghi">Các lớp trong khối có {ten_so} bằng nhau: <b>{so(tb.max())} điểm</b>.</div>')
+            elif len(tb) > 1:
+                mot = lambda v: f"{v:.1f}".replace(".", ",")  # noqa: E731
+                cao, thap = (", ".join(map(str, tb.index[tb == v])) for v in (tb.max(), tb.min()))  # nêu đủ các lớp bằng điểm
+                st.html(gd.so_sanh(ten_so, cao, mot(tb.max()), thap, mot(tb.min()), mot(tb.max() - tb.min())))
+            if len(lops) > 1:
+                st.html(f'<div class="nho">So sánh {ten_so if c3 == "ĐTB" else ten_so.lower().replace(c3.lower(), c3)} giữa các lớp trong khối</div>')
+                st.plotly_chart(bd.tb_theo_lop(d, cot_ss, lops), config=bd.CAU_HINH, key=f"bd_tb_{khoi}", theme=None)
+            st.html('<div class="nho">Điểm trung bình từng cột</div>')
+            st.html(bang_khoi(d, lops))
+            if len(lops) > 1:
+                st.caption("Ô xanh cao hơn trung bình khối, ô cam thấp hơn. Màu càng đậm thì chênh càng nhiều.")
+            st.html('<div class="nho">Tỉ lệ các mức kết quả theo ĐTB</div>')
+            st.plotly_chart(bd.xep_loai_lop(d, lops), config=bd.CAU_HINH, key=f"bd_xl_{khoi}", theme=None)
+            st.caption("Tốt từ 8,0 · Khá từ 6,5 · Đạt từ 5,0 · Chưa đạt dưới 5,0." + ("" if "CK" in cots else " ĐTB tạm tính khi chưa có điểm cuối kỳ."))
 
     with st.container(border=True, key="the_dem"):
         st.html(gd.tieu_de("Số em cần xem lại và còn thiếu điểm"))
@@ -236,8 +250,8 @@ with tab_chung:
         def o_dem(n, m):
             return (f"<b>{n}</b>", f"background:{gd.MAU[m][2]}") if n else "0"
 
-        st.html(gd.bang([("Lớp", "ten"), ("Sĩ số", "g"), *((m, "g") for m in MUC_DO), ("Thiếu điểm", "g"), ("Em còn thiếu điểm", "")],
-                        [[escape(str(r["Lop"])), r["SiSo"], *(o_dem(r[m], m) for m in MUC_DO), o_dem(r["Thieu"], gd.THIEU_DIEM),
+        st.html(gd.bang([("Khối", "g"), ("Lớp", "ten"), ("Sĩ số", "g"), *((m, "g") for m in MUC_DO), ("Thiếu điểm", "g"), ("Em còn thiếu điểm", "")],
+                        [[khoi_cua(r["Lop"]), escape(str(r["Lop"])), r["SiSo"], *(o_dem(r[m], m) for m in MUC_DO), o_dem(r["Thieu"], gd.THIEU_DIEM),
                           escape(r["GhiChuThieu"])] for r in th.to_dict("records")]))
 
 st.caption("Điểm bất thường không có nghĩa là điểm sai; giáo viên là người đối chiếu và quyết định. "

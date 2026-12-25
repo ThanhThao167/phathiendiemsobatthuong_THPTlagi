@@ -157,3 +157,9 @@ def test_du_lieu_mau_an_cot_ma_nhu_bieu_mau():
 def test_xuat_excel():
     df = doc(TEP[0])
     assert xuat_excel(df, phat_hien(df), Nguong(), "TRƯỜNG")[:2] == b"PK"  # noqa: F405
+
+
+def test_gom_theo_khoi():
+    from modules.phathien import gom_khoi, khoi_cua
+    assert [khoi_cua(l) for l in ("10B7", "11A1", "12B3", "6A1", "Lớp 9/2", "Tin", "123")] == ["10", "11", "12", "6", "9", "", ""]
+    assert gom_khoi(["12B3", "10B8", "11A1", "10B7"]) == {"10": ["10B8", "10B7"], "11": ["11A1"], "12": ["12B3"]}
