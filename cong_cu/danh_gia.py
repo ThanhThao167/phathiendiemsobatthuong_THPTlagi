@@ -1,6 +1,6 @@
 """Đo khả năng phát hiện trên dữ liệu mô phỏng (biết trước lỗi nằm ở đâu).
 
-Mỗi loại lỗi được cài 60 hoặc 200 lần, mỗi lần vào một học sinh ngẫu nhiên của một lớp 42 em.
+Mỗi loại lỗi được cài từ 60 đến 600 lần, mỗi lần vào một học sinh ngẫu nhiên của một lớp 42 em.
 Đồng thời đếm số em bị nhắc trong các lớp KHÔNG cài lỗi để biết mức cảnh báo nền.
 
 Chạy:  python cong_cu/danh_gia.py
@@ -20,9 +20,9 @@ from cong_cu.sinh_du_lieu import LOAI_LOI, MON, cai_loi, cham_diem, sinh_hoc_sin
 from modules.docfile import _hien, doc_diem  # noqa: E402
 from modules.phathien import NEN_KT, CAN_SUA, Nguong, chuan_bi, phat_hien  # noqa: E402
 
-BO_NGUONG = {"Ít cảnh báo": Nguong(3.5, 4.0, 3.5), "Vừa": Nguong(), "Nhiều cảnh báo": Nguong(2.5, 2.5, 2.0)}
+BO_NGUONG = {f"Z = {z}": Nguong(z=z) for z in (2.0, 2.5, 3.0)}
 # Lỗi bắt bằng quy tắc cho kết quả tất định nên 60 lần là đủ; tiêu chí thống kê cần nhiều hơn.
-SO_LAN = {None: 200, "nham_so": 200, "tx_cao_dk_thap": 200}
+SO_LAN = {None: 200, "nham_so": 600, "tx_cao_dk_thap": 200}
 SO_LAN_QUY_TAC = 60
 
 

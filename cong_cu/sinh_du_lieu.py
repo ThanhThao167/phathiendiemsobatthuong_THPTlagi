@@ -41,7 +41,6 @@ LOAI_LOI = {
     "o_chu": "Ô điểm chứa chữ hoặc gõ sai số",
     "hai_so_le": "Điểm có 2 chữ số thập phân",
     "sai_dtb": "ĐTB sai công thức",
-    "trung_ma": "Trùng mã học sinh",
     "thieu_diem": "Thiếu một cột điểm",
     "diem_0": "Điểm 0",
     "nham_so": "Gõ nhầm chữ số (lệch từ 4 điểm)",
@@ -114,10 +113,6 @@ def cai_loi(rng, bang: list[dict], loai: str, i: int) -> str:
     elif loai == "sai_dtb":
         d["DTB"] = lam_tron(d["DTB"] - 0.7 if d["DTB"] > 5 else d["DTB"] + 0.7)
         return "ĐTB"
-    elif loai == "trung_ma":
-        j = i - 1 if i else i + 1
-        d["MaHS"] = bang[j]["MaHS"]
-        return "Mã HS"
     elif loai == "thieu_diem":
         d[c] = None
         tinh_lai(d)
@@ -193,11 +188,8 @@ def main():
     truong = {l: sinh_hoc_sinh(rng, l, n) for l, n in SI_SO.items()}
     phan_cong = {
         "Tin học": ["10B7", "10B8", "12B3", "12B8"],
-        "Toán": ["10A1", "11A1", "12A1"],
-        "Ngữ văn": ["10B7", "11B1", "12B3"],
-        "Tiếng Anh": ["10A1", "11B3", "12A1"],
     }
-    ten_tep = {"Tin học": "TinHoc", "Toán": "Toan", "Ngữ văn": "NguVan", "Tiếng Anh": "TiengAnh"}
+    ten_tep = {"Tin học": "TinHoc"}  # thêm môn ở đây và ở phan_cong nếu cần
     dap_an = []
     for mon, lops in phan_cong.items():
         wb = Workbook()

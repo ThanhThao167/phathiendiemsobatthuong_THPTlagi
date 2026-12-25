@@ -44,7 +44,7 @@ def test_tim_thay_moi_loi_da_cai(p):
     dh = phat_hien(df)
     da = pd.read_csv(MAU / "loi_da_cai_dat.csv")
     da = da[da.Mon == df.Mon.iloc[0]]
-    assert len(da) == 9
+    assert len(da) == 8
     co = set(zip(dh.Lop, dh.STT))
     assert [x for x in zip(da.Lop, da.STT, da.LoiCaiDat) if x[:2] not in co] == []
 
@@ -53,8 +53,28 @@ def test_danh_sach_truong():
     df = doc(MAU / "Mau_TinHoc_HK1.xlsx")
     ds = doc_danh_sach((MAU / "Danh_sach_truong_mau.xlsx").read_bytes(), "ds.xlsx")
     dh = phat_hien(df, danh_sach=ds)
-    assert (dh.Loai == LECH_DS).sum() == 1              # đúng em bị cài trùng mã
-    assert len(vang_trong_bang(df, ds)) == 1
+    assert (dh.Loai == LECH_DS).sum() == 0 and len(vang_trong_bang(df, ds)) == 0
+    df.loc[3, "MaHS"] = df.MaHS[2]                      # sửa sai mã một em
+    dh = phat_hien(df, danh_sach=ds)
+    assert dh[dh.Loai == LECH_DS].idx.tolist() == [3] and len(vang_trong_bang(df, ds)) == 1
+
+
+def test_du_lieu_mau_khong_trung_ma():
+    ds = doc_danh_sach((MAU / "Danh_sach_truong_mau.xlsx").read_bytes(), "ds.xlsx")
+    assert ds.MaHS.is_unique and all(doc(p).MaHS.is_unique for p in TEP)
+
+
+def test_bieu_do():
+    from modules import bieudo as bd
+    df = doc(TEP[0])
+    cots = ["TX1", "TX2", "TX3", "GK"]
+    for lop, g in df.groupby("Lop"):
+        dh = phat_hien(df, Nguong(z=1.5))  # noqa: F405
+        ds = bd._so_sanh(g, dh[dh.idx.isin(g.index)], cots)
+        assert ds and all(0 <= d["diem"] <= 10 and 0 <= d["moc"] <= 10 for d in ds)
+        assert bd.diem_khac_la(g, dh[dh.idx.isin(g.index)], cots) is not None
+    assert bd.diem_khac_la(g, dh.iloc[:0], cots) is None
+    bd.tb_theo_lop(df, "DTB_tinh", list(df.Lop.unique()))
 
 
 def test_cot_chua_nhap_khong_bao_thieu():
@@ -106,7 +126,6 @@ def test_tep_khong_co_ma_hoc_sinh(bo_stt):
     df = chuan_bi(gop_bang([doc_bang_diem(_bo_cot_ma(bo_stt), "x.xlsx")[0]]))
     assert (df.MaHS == "").all() and df.HoTen.tolist() == goc.HoTen.tolist() and df.STT.tolist() == goc.STT.tolist()
     a, b = phat_hien(goc), phat_hien(df)
-    a = a[a.Loai != "Trùng mã học sinh"]                # chỉ mất đúng tiêu chí cần mã
     assert b[["Lop", "STT", "Loai", "GiaiThich"]].values.tolist() == a[["Lop", "STT", "Loai", "GiaiThich"]].values.tolist()
     ds = doc_danh_sach((MAU / "Danh_sach_truong_mau.xlsx").read_bytes(), "ds.xlsx")
     assert len(phat_hien(df, danh_sach=ds)) == len(b) and len(vang_trong_bang(df, ds)) == 0

@@ -1,17 +1,16 @@
 # Phát hiện bất thường trong dữ liệu điểm học sinh bằng Python
 
 **Trường THPT La Gi – Sở Giáo dục và Đào tạo Lâm Đồng**
-Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** · Liên hệ: khoatrieu0988@gmail.com
+Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** và cô **Trương Ngọc Đan Thanh** · Liên hệ: khoatrieu0988@gmail.com
 
 Ứng dụng web giúp giáo viên bộ môn tải lên bảng điểm của mình và thấy ngay điểm bất thường của từng lớp.
 
 ## Chức năng
 
 - Đọc trực tiếp biểu mẫu nhập điểm của trường (`.xls`, `.xlsx`, `.csv`), mỗi lớp một sheet, nhiều tệp cùng lúc. Cột "Mã học sinh" có thể để ẩn hoặc không có.
-- **Tình hình từng lớp**: số em cần xem lại và số em còn thiếu điểm ở mỗi lớp.
-- **Cần xem lại**: danh sách xếp theo ba mức, có lý do bằng lời và biểu đồ riêng của từng em.
-- **Còn thiếu điểm**: em nào thiếu cột nào trong khi từ nửa lớp trở lên đã có điểm.
-- **Bảng điểm tô màu**, biểu đồ, so sánh các lớp, báo cáo Excel.
+- **Xem từng lớp**: chọn lớp, chọn ngưỡng Z-score, thấy ngay các vấn đề của lớp, em còn thiếu điểm trong khi lớp đã có, biểu đồ và bảng điểm tô màu.
+- **Tổng hợp các lớp đang dạy**: so sánh điểm trung bình từng cột, tỉ lệ mức kết quả giữa các lớp.
+- Báo cáo Excel, biểu mẫu trống và bảng điểm demo môn Tin học.
 - Đối chiếu với danh sách toàn trường (không bắt buộc); ẩn họ tên và mã khi trình chiếu.
 
 ## Tiêu chí
@@ -20,7 +19,7 @@ Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** · Liên hệ: k
 |---|---|
 | 🔴 Cần sửa | Điểm ngoài 0–10; gõ sai dạng số; quá một chữ số thập phân; ĐTB sai công thức; trùng mã; không khớp danh sách trường |
 | 🟠 Nên kiểm tra | Thiếu điểm so với lớp; điểm 0; điểm rất khác lạ |
-| 🟡 Theo dõi | \|Z\| > 3 so với lớp (và lệch từ 1,5 điểm); lệch từ 3 điểm so với các cột còn lại của em; thường xuyên và định kỳ chênh từ 2,5 điểm |
+| 🟡 Theo dõi | \|Z\| vượt ngưỡng đang chọn (mặc định 3) so với lớp (và lệch từ 1,5 điểm); lệch từ 3 điểm so với các cột còn lại của em; thường xuyên và định kỳ chênh từ 2,5 điểm |
 
 Điểm bất thường không có nghĩa là điểm sai. Giáo viên là người quyết định cuối cùng.
 
