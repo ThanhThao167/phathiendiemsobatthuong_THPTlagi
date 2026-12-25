@@ -37,13 +37,12 @@ MON = {
 }
 
 LOAI_LOI = {
-    "mat_dau_phay": "Gõ mất dấu phẩy (7,5 thành 75)",
     "o_chu": "Ô điểm chứa chữ hoặc gõ sai số",
     "hai_so_le": "Điểm có 2 chữ số thập phân",
     "sai_dtb": "ĐTB sai công thức",
     "thieu_diem": "Thiếu một cột điểm",
     "diem_0": "Điểm 0",
-    "nham_so": "Gõ nhầm chữ số (lệch từ 4 điểm)",
+    "nham_so": "Một cột điểm lệch hẳn (từ 4 điểm)",
     "tx_cao_dk_thap": "Thường xuyên cao, định kỳ thấp hẳn",
 }
 
@@ -97,13 +96,6 @@ def cai_loi(rng, bang: list[dict], loai: str, i: int) -> str:
     d = bang[i]
     cots = ["TX1", "TX2", "TX3", "GK"] + (["CK"] if d["CK"] is not None else [])
     c = str(rng.choice(cots))
-    if loai == "mat_dau_phay":
-        d["GK"] = lam_tron(min(d["GK"], 9.8))
-        if d["GK"] == int(d["GK"]):
-            d["GK"] += 0.5
-        tinh_lai(d)
-        d["GK"] = round(d["GK"] * 10, 1)
-        return "GK"
     if loai == "o_chu":
         d[c] = str(rng.choice(["v", f"{int(d[c])}..5", "vắng"]))
     elif loai == "hai_so_le":
@@ -194,7 +186,7 @@ def main():
     for mon, lops in phan_cong.items():
         wb = Workbook()
         wb.remove(wb.active)
-        loai = list(LOAI_LOI)
+        loai = [*LOAI_LOI, "nham_so"]  # hai em có một cột điểm lệch hẳn
         rng.shuffle(loai)
         bangs = {l: cham_diem(rng, truong[l], mon) for l in lops}
         for k, ma_loi in enumerate(loai):

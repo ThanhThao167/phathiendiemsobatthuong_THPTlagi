@@ -5,12 +5,12 @@
 **Trường THPT La Gi – Sở Giáo dục và Đào tạo Lâm Đồng**
 Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** và cô **Trương Ngọc Đan Thanh** · Liên hệ: khoatrieu0988@gmail.com
 
-Ứng dụng web giúp giáo viên bộ môn tải lên bảng điểm của mình và thấy ngay điểm bất thường của từng lớp.
+Ứng dụng web giúp giáo viên bộ môn tải lên bảng điểm của mình và sớm nhận ra học sinh có kết quả thay đổi khác thường, để hỏi thăm và hỗ trợ các em kịp thời.
 
 ## Chức năng
 
 - Đọc trực tiếp biểu mẫu nhập điểm của trường (`.xls`, `.xlsx`, `.csv`), mỗi lớp một sheet, nhiều tệp cùng lúc. Cột "Mã học sinh" có thể để ẩn hoặc không có.
-- **Xem từng lớp**: chọn lớp, chọn ngưỡng Z-score, thấy ngay các vấn đề của lớp, em còn thiếu điểm trong khi lớp đã có, biểu đồ và bảng điểm tô màu.
+- **Xem từng lớp**: chọn lớp, chọn ngưỡng Z-score, thấy ngay em cần quan tâm, em còn thiếu điểm trong khi lớp đã có, biểu đồ và bảng điểm tô màu.
 - **Tổng hợp các lớp đang dạy**: đánh giá riêng từng khối 10, 11, 12; mỗi lớp chỉ được so với các lớp cùng khối (điểm trung bình từng cột, tỉ lệ mức kết quả).
 - Báo cáo Excel, biểu mẫu trống và bảng điểm demo môn Tin học.
 - Đối chiếu với danh sách toàn trường (không bắt buộc); ẩn họ tên và mã khi trình chiếu.
@@ -19,11 +19,11 @@ Sáng kiến kinh nghiệm của cô **Triệu Thị Kim Khoa** và cô **Trươ
 
 | Mức | Dấu hiệu |
 |---|---|
-| 🔴 Cần sửa | Điểm ngoài 0–10; gõ sai dạng số; quá một chữ số thập phân; ĐTB sai công thức; trùng mã; không khớp danh sách trường |
-| 🟠 Nên kiểm tra | Thiếu điểm so với lớp; điểm 0; điểm rất khác lạ |
-| 🟡 Theo dõi | \|Z\| vượt ngưỡng đang chọn (mặc định 3) so với lớp (và lệch từ 1,5 điểm); lệch từ 3 điểm so với các cột còn lại của em; thường xuyên và định kỳ chênh từ 2,5 điểm |
+| 🟠 Cần quan tâm | Điểm thấp hẳn so với lớp hoặc so với chính em; thường xuyên cao nhưng định kỳ thấp hẳn; điểm 0; thiếu điểm khi lớp đã có |
+| 🟡 Theo dõi | \|Z\| vượt ngưỡng đang chọn (mặc định 3) so với lớp và lệch từ 1,5 điểm; lệch từ 3 điểm so với các cột còn lại của em; thường xuyên và định kỳ chênh từ 2,5 điểm |
+| 🔴 Sửa dữ liệu | Ô điểm không phải số; quá một chữ số thập phân; ĐTB sai công thức; không khớp danh sách trường |
 
-Điểm bất thường không có nghĩa là điểm sai. Giáo viên là người quyết định cuối cùng.
+Điểm bất thường là dấu hiệu gợi ý, không phải kết luận về học lực hay tâm lí của học sinh. Giáo viên là người tìm hiểu và quyết định.
 
 ## Chạy trên máy tính
 

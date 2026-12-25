@@ -18,7 +18,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from cong_cu.sinh_du_lieu import LOAI_LOI, MON, cai_loi, cham_diem, sinh_hoc_sinh  # noqa: E402
 from modules.docfile import _hien, doc_diem  # noqa: E402
-from modules.phathien import NEN_KT, CAN_SUA, Nguong, chuan_bi, phat_hien  # noqa: E402
+from modules.phathien import QUAN_TAM, Nguong, chuan_bi, phat_hien  # noqa: E402
 
 BO_NGUONG = {f"Z = {z}": Nguong(z=z) for z in (2.0, 2.5, 3.0)}
 # Lỗi bắt bằng quy tắc cho kết quả tất định nên 60 lần là đủ; tiêu chí thống kê cần nhiều hơn.
@@ -61,7 +61,7 @@ def do_mot_loai(ma_loi: str | None) -> dict:
             kq[ten] = 100 * sum(t in co for t in truth) / n
         else:
             kq[ten] = (dh.idx.nunique() / n,
-                       dh[dh.MucDo.isin([CAN_SUA, NEN_KT])].idx.nunique() / n)
+                       dh[dh.MucDo == QUAN_TAM].idx.nunique() / n)
     return kq
 
 
@@ -72,7 +72,7 @@ def main():
     kq = pd.DataFrame(thay, index=[LOAI_LOI[k] for k in viec[1:]])
     print("Tỉ lệ tìm thấy lỗi đã cài (%)")
     print(kq.round(1).to_string(), "\n")
-    nen = pd.DataFrame(nen, index=["Số em được nhắc / lớp 42 em", "Trong đó mức Cần sửa, Nên kiểm tra"])
+    nen = pd.DataFrame(nen, index=["Số em được nhắc / lớp 42 em", "Trong đó mức Cần quan tâm"])
     print("Lớp không cài lỗi")
     print(nen.round(2).to_string())
     return kq, nen

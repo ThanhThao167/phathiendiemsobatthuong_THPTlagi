@@ -163,3 +163,14 @@ def test_gom_theo_khoi():
     from modules.phathien import gom_khoi, khoi_cua
     assert [khoi_cua(l) for l in ("10B7", "11A1", "12B3", "6A1", "Lớp 9/2", "Tin", "123")] == ["10", "11", "12", "6", "9", "", ""]
     assert gom_khoi(["12B3", "10B8", "11A1", "10B7"]) == {"10": ["10B8", "10B7"], "11": ["11A1"], "12": ["12B3"]}
+
+
+def test_muc_theo_huong_thay_doi():
+    """Điểm tụt hẳn là "Cần quan tâm" kèm gợi ý hỏi thăm; điểm tăng hẳn chỉ "Theo dõi" kèm gợi ý động viên."""
+    noi = "STT,MaHS,lop,TX1,TX2,TX3,GK\n" + "".join(f"{i},99{i:03d},10A1,8,7,8,7.5\n" for i in range(1, 13))
+    noi += "13,99013,10A1,9,9,9,4\n14,99014,10A1,5,5,5,10\n"
+    df = chuan_bi(gop_bang([doc_bang_diem(noi.encode(), "10A1.csv")[0]]))
+    dh = phat_hien(df)
+    tut, tang = dh[(dh.STT == 13) & (dh.Cot == "GK")], dh[(dh.STT == 14) & (dh.Cot == "GK")]
+    assert "Cần quan tâm" in set(tut.MucDo) and tut.GoiY.str.contains("hỏi thăm").all()
+    assert len(tang) and set(tang.MucDo) == {"Theo dõi"} and tang.GoiY.str.contains("động viên").all()

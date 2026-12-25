@@ -78,7 +78,7 @@ if not bang:
 # ------------------------------------------------------------------ chuẩn bị dữ liệu
 if la_demo:
     with st.container(horizontal=True, vertical_alignment="center"):
-        st.markdown(":orange-badge[:material/science: Đang xem demo] Họ tên, mã và điểm do máy sinh, đã cài sẵn một số lỗi.")
+        st.markdown(":orange-badge[:material/science: Đang xem demo] Họ tên, mã và điểm do máy sinh, đã cài sẵn một số trường hợp khác thường.")
         st.button("Thoát demo", on_click=bat_demo, args=(False,), icon=":material/close:")
 for l in luu_y:
     st.caption(f":material/info: {l}")
@@ -148,22 +148,22 @@ with tab_lop:
         st.html(gd.khung_thieu(list(zip(thieu.STT, thieu.HoTen, thieu.CotThieu, thieu.LopDaCo))))
 
     with st.container(border=True, key="the_vande"):
-        st.html(gd.tieu_de(f"Các vấn đề của lớp {lop}", "Em cần xem trước nằm trên cùng."))
+        st.html(gd.tieu_de(f"Học sinh cần quan tâm của lớp {lop}", "Em cần quan tâm trước nằm trên cùng. Đây là dấu hiệu gợi ý, không phải kết luận về học lực hay tâm lí của em."))
         if hs.empty:
-            st.success("Không có điểm nào cần xem lại với ngưỡng đang chọn.", icon=":material/check_circle:")
+            st.success("Không có em nào có điểm khác thường với ngưỡng đang chọn.", icon=":material/check_circle:")
         else:
             st.html(gd.bang(
-                [("Mức độ", "k"), ("STT", "g"), ("Họ và tên", "ten"), ("Vấn đề", ""), ("Gợi ý", "")],
+                [("Mức độ", "k"), ("STT", "g"), ("Họ và tên", "ten"), ("Dấu hiệu", ""), ("Gợi ý", "goi")],
                 [[gd.nhan_muc(r.MucDo), r.STT, escape(str(r.HoTen)), gd.dam_diem(r.NoiDung), escape(r.GoiY)] for r in hs.itertuples()], xep=True))
 
     hinh = bd.diem_khac_la(g, dh, cots)
     if hinh:
         with st.container(border=True, key="the_khacla"):
-            st.html(gd.tieu_de("Các điểm khác lạ của lớp", "Cột màu là điểm cần xem lại, cột xám là mức để so sánh. Hai cột càng chênh nhau thì điểm càng khác lạ."))
+            st.html(gd.tieu_de("Các điểm khác lạ của lớp", "Cột màu là điểm khác thường, cột xám là mức để so sánh. Hai cột càng chênh nhau thì điểm càng khác lạ."))
             st.plotly_chart(hinh, config=bd.CAU_HINH, key="bd_khac_la", theme=None)
 
     with st.container(border=True, key="the_bangdiem"):
-        st.html(gd.tieu_de(f"Bảng điểm lớp {lop}", "Ô có vấn đề được tô màu theo mức độ."))
+        st.html(gd.tieu_de(f"Bảng điểm lớp {lop}", "Ô có dấu hiệu khác thường được tô màu theo mức độ."))
         st.html('<div class="chu-giai">' + "".join(map(gd.nhan_muc, MUC_DO)) + "</div>")
         mau = ban_do_mau(dh)
         ghi_chu = dh.groupby("idx").GiaiThich.agg(" ".join)
@@ -245,7 +245,7 @@ with tab_chung:
             st.caption("Tốt từ 8,0 · Khá từ 6,5 · Đạt từ 5,0 · Chưa đạt dưới 5,0." + ("" if "CK" in cots else " ĐTB tạm tính khi chưa có điểm cuối kỳ."))
 
     with st.container(border=True, key="the_dem"):
-        st.html(gd.tieu_de("Số em cần xem lại và còn thiếu điểm"))
+        st.html(gd.tieu_de("Số em cần quan tâm và còn thiếu điểm"))
 
         def o_dem(n, m):
             return (f"<b>{n}</b>", f"background:{gd.MAU[m][2]}") if n else "0"
@@ -254,6 +254,7 @@ with tab_chung:
                         [[khoi_cua(r["Lop"]), escape(str(r["Lop"])), r["SiSo"], *(o_dem(r[m], m) for m in MUC_DO), o_dem(r["Thieu"], gd.THIEU_DIEM),
                           escape(r["GhiChuThieu"])] for r in th.to_dict("records")]))
 
-st.caption("Điểm bất thường không có nghĩa là điểm sai; giáo viên là người đối chiếu và quyết định. "
+st.caption("Điểm bất thường là dấu hiệu để thầy cô hỏi thăm và hỗ trợ học sinh kịp thời, không phải kết luận. Khi em có biểu hiện cần giúp đỡ, "
+           "thầy cô trao đổi với giáo viên chủ nhiệm, gia đình và bộ phận tư vấn học đường. "
            "Tệp chỉ được xử lý trong bộ nhớ của phiên làm việc, ứng dụng không lưu lại.")
 st.caption(CHAN)

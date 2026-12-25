@@ -11,13 +11,13 @@ from functools import lru_cache
 from html import escape
 from pathlib import Path
 
-from .phathien import CAN_SUA, NEN_KT, THEO_DOI
+from .phathien import CAN_SUA, QUAN_TAM, THEO_DOI
 
 THIEU_DIEM = "Còn thiếu điểm"
 #            màu đậm    chữ trên màu đậm   nền nhạt
 MAU = {
     CAN_SUA: ("#c62828", "#ffffff", "#fbd3d3"),
-    NEN_KT: ("#d9480f", "#ffffff", "#ffd8c0"),
+    QUAN_TAM: ("#d9480f", "#ffffff", "#ffd8c0"),
     THEO_DOI: ("#f2b01e", "#3a2900", "#ffebb0"),
     THIEU_DIEM: ("#6b3fa0", "#ffffff", "#e9def6"),
 }
@@ -49,6 +49,8 @@ CSS = """<style>
 [class*="st-key-the_khoi"] .td small{color:#d5e1f6;font-size:15px}
 .nho{font-size:17px;font-weight:700;color:var(--navy)}
 .ghi{background:var(--nhat);border-left:8px solid var(--navy);border-radius:10px;padding:12px 18px;font-size:16.5px;line-height:1.5;color:var(--chu)}
+
+@media(min-width:641px){.bang td.goi{min-width:250px}}
 
 /* nút */
 [data-testid=stButton] button,[data-testid=stDownloadButton] button{border:2px solid var(--navy);color:var(--navy);background:#fff;min-height:46px}
@@ -185,8 +187,8 @@ def nhan_muc(m: str) -> str:
 
 def o_so_lieu(si_so: int, dem: dict[str, int]) -> str:
     """Ô có số lớn hơn 0 được tô đặc, ô bằng 0 để trắng: mắt đi thẳng tới chỗ cần xem."""
-    mo_ta = {CAN_SUA: "Sai quy tắc nhập điểm", NEN_KT: "Thiếu điểm, điểm 0 hoặc rất khác lạ",
-             THEO_DOI: "Điểm khác lạ mức nhẹ", THIEU_DIEM: "Trong khi lớp đã có điểm"}
+    mo_ta = {QUAN_TAM: "Điểm giảm hẳn, điểm 0 hoặc thiếu điểm",
+             THEO_DOI: "Điểm thay đổi khác thường", CAN_SUA: "Ô điểm hoặc ĐTB chưa đúng", THIEU_DIEM: "Trong khi lớp đã có điểm"}
     o = f'<div class="kpi" style="--m:#102e78;--c:#fff"><b>Sĩ số</b><span class="so">{si_so}</span><span>học sinh</span></div>'
     for m, n in dem.items():
         o += (f'<div class="kpi{"" if n else " khong"}" style="{_bien(m)}"><b>{m}</b><span class="so">{n}</span>'

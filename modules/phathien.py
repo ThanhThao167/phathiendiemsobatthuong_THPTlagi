@@ -1,7 +1,8 @@
 """Các tiêu chí phát hiện bất thường trong bảng điểm một môn học.
 
-Nhóm A - lỗi dữ liệu : đối chiếu quy tắc, kết quả chắc chắn.
-Nhóm B - điểm khác lạ: dựa vào thống kê, chỉ là gợi ý để giáo viên xem lại.
+Mục đích chính: giúp giáo viên sớm nhận ra em có kết quả thay đổi khác thường để hỏi thăm, hỗ trợ kịp thời.
+Nhóm A - điểm khác lạ: dựa vào thống kê, chỉ là dấu hiệu gợi ý, không phải kết luận về học lực hay tâm lí của em.
+Nhóm B - dữ liệu     : ô trống, điểm 0, ĐTB không khớp công thức... để bảng điểm đủ và đúng trước khi nhận xét.
 """
 from __future__ import annotations
 
@@ -14,8 +15,8 @@ import pandas as pd
 
 from .docfile import bo_dau, cot_diem
 
-CAN_SUA, NEN_KT, THEO_DOI = "Cần sửa", "Nên kiểm tra", "Theo dõi"
-MUC_DO = [CAN_SUA, NEN_KT, THEO_DOI]
+QUAN_TAM, THEO_DOI, CAN_SUA = "Cần quan tâm", "Theo dõi", "Sửa dữ liệu"
+MUC_DO = [QUAN_TAM, THEO_DOI, CAN_SUA]
 
 NGOAI_THANG = "Điểm ngoài thang 0–10"
 O_CHU = "Ô điểm không phải số"
@@ -28,8 +29,11 @@ DIEM_0 = "Điểm 0"
 KHAC_LOP = "Khác xa mặt bằng lớp"
 KHAC_MINH = "Khác các điểm còn lại của em"
 TX_DK = "Thường xuyên và định kỳ chênh nhau"
-NHOM_A = [NGOAI_THANG, O_CHU, LE_HAI, SAI_DTB, TRUNG_MA, LECH_DS, THIEU, DIEM_0]
-NHOM_B = [KHAC_LOP, KHAC_MINH, TX_DK]
+NHOM_B = [NGOAI_THANG, O_CHU, LE_HAI, SAI_DTB, TRUNG_MA, LECH_DS, THIEU, DIEM_0]
+NHOM_A = [KHAC_LOP, KHAC_MINH, TX_DK]
+
+HOI_THAM = "Xem lại bài; nếu điểm đúng thì hỏi thăm em, tìm hiểu lý do và hỗ trợ."
+KHEN = "Xem lại bài; nếu điểm đúng thì ghi nhận, động viên em."
 
 COT_KQ = ["idx", "Mon", "Lop", "STT", "MaHS", "HoTen", "Cot", "GiaTri", "Loai", "MucDo", "GiaiThich", "GoiY"]
 
@@ -107,7 +111,7 @@ def phat_hien(df: pd.DataFrame, ng: Nguong = Nguong(), danh_sach: pd.DataFrame |
         # Cột được coi là "đã nhập" khi từ nửa lớp trở lên có điểm
         da_nhap = [c for c in cots if lop[c].notna().mean() >= 0.5]
 
-        # Thống kê lớp, chỉ dùng các điểm hợp lệ để một điểm gõ nhầm 85 không kéo lệch cả lớp
+        # Thống kê lớp, chỉ dùng các điểm hợp lệ để một ô sai không kéo lệch cả lớp
         tk = {}
         for c in cots + ["DTB_tinh"]:
             v = lop[c][lop[c].between(0, 10)]
@@ -132,8 +136,7 @@ def phat_hien(df: pd.DataFrame, ng: Nguong = Nguong(), danh_sach: pd.DataFrame |
                         thieu.append(c)
                 elif not 0 <= v <= 10:
                     o_hong = True
-                    goi = f"Có thể điểm đúng là {so(v / 10)} (thiếu dấu phẩy)." if 10 < v <= 100 else "Nhập lại điểm."
-                    them(r, c, so(v), NGOAI_THANG, CAN_SUA, f"{c} = {so(v)}, nằm ngoài thang điểm 10.", goi)
+                    them(r, c, so(v), NGOAI_THANG, CAN_SUA, f"{c} = {so(v)}, nằm ngoài thang điểm 10.", "Nhập lại điểm.")
                 else:
                     hop_le[c] = v
                     if abs(v * 10 - round(v * 10)) > 1e-6:
@@ -141,14 +144,14 @@ def phat_hien(df: pd.DataFrame, ng: Nguong = Nguong(), danh_sach: pd.DataFrame |
                              f"{c} = {so(v)}, có hơn một chữ số thập phân.",
                              f"Làm tròn thành {so(lam_tron(v))} nếu đúng là điểm của em.")
                     if v == 0:
-                        them(r, c, "0", DIEM_0, NEN_KT, f"Điểm {c} bằng 0.",
-                             "Xác nhận đây là điểm thật, hay em vắng và chưa kiểm tra bù.")
+                        them(r, c, "0", DIEM_0, QUAN_TAM, f"Điểm {c} bằng 0.",
+                             "Tìm hiểu vì sao em bị điểm 0; nếu em vắng thì cho kiểm tra bù.")
 
             if thieu:
-                them(r, ", ".join(thieu), "(trống)", THIEU, NEN_KT,
+                them(r, ", ".join(thieu), "(trống)", THIEU, QUAN_TAM,
                      f"Chưa có điểm {', '.join(thieu)} trong khi phần lớn học sinh trong lớp đã có."
                      + (f" ({'; '.join(ghi_chu)})" if ghi_chu else ""),
-                     "Bổ sung điểm, hoặc cho kiểm tra bù nếu em vắng.")
+                     "Hỏi lý do em chưa có điểm, sắp xếp kiểm tra bù hoặc bổ sung điểm.")
 
             # ĐTB trên biểu mẫu so với công thức
             if "DTB" in r and not pd.isna(r["DTB"]) and not o_hong and not pd.isna(r.DTB_tinh):
@@ -171,10 +174,9 @@ def phat_hien(df: pd.DataFrame, ng: Nguong = Nguong(), danh_sach: pd.DataFrame |
                 z = (v - tb) / dl
                 if abs(z) > ng.z and abs(v - tb) >= ng.lech_toi_thieu:
                     ten = "ĐTB" if c == "DTB_tinh" else c
-                    them(r, ten, so(v), KHAC_LOP, NEN_KT if abs(z) > ng.z + 0.5 else THEO_DOI,
+                    them(r, ten, so(v), KHAC_LOP, QUAN_TAM if z < -ng.z - 0.5 else THEO_DOI,
                          f"{ten} = {so(v)}, trong khi trung bình lớp là {so(round(tb, 1))} (Z = {f'{z:+.1f}'.replace('.', ',')}).",
-                         "Xem lại bài kiểm tra; nếu điểm đúng thì cân nhắc hỗ trợ em." if z < 0
-                         else "Đối chiếu lại với bài kiểm tra.")
+                         HOI_THAM if z < 0 else KHEN)
 
             # So với chính học sinh: chỉ báo cột lệch nhiều nhất
             da_bao = None
@@ -186,10 +188,10 @@ def phat_hien(df: pd.DataFrame, ng: Nguong = Nguong(), danh_sach: pd.DataFrame |
                     da_bao = c
                     huong = "cao" if lech[c] > 0 else "thấp"
                     con_lai = hop_le[c] - lech[c]
-                    them(r, c, so(hop_le[c]), KHAC_MINH, NEN_KT if abs(lech[c]) >= ng.lech + 1 else THEO_DOI,
+                    them(r, c, so(hop_le[c]), KHAC_MINH, QUAN_TAM if lech[c] <= -ng.lech - 1 else THEO_DOI,
                          f"{c} = {so(hop_le[c])}, {huong} hơn {so(round(abs(lech[c]), 1))} điểm so với trung bình "
                          f"các điểm còn lại của em ({so(round(con_lai, 1))}).",
-                         "Xem lại bài và ô điểm đã nhập.")
+                         HOI_THAM if lech[c] < 0 else KHEN)
 
             # Thường xuyên so với định kỳ
             n_tx = sum(k.startswith("TX") for k in hop_le)
@@ -197,11 +199,11 @@ def phat_hien(df: pd.DataFrame, ng: Nguong = Nguong(), danh_sach: pd.DataFrame |
                 d = r.TB_TX - r.TB_DK
                 if abs(d) >= ng.tx_dk:
                     them(r, "TX – GK/CK", f"{so(round(r.TB_TX, 1))} / {so(round(r.TB_DK, 1))}", TX_DK,
-                         NEN_KT if abs(d) >= ng.tx_dk + 1 else THEO_DOI,
+                         QUAN_TAM if d >= ng.tx_dk + 1 else THEO_DOI,
                          f"Trung bình thường xuyên {so(round(r.TB_TX, 1))}, trung bình định kỳ {so(round(r.TB_DK, 1))}, "
                          f"chênh {so(round(abs(d), 1))} điểm.",
-                         "Bài định kỳ thấp hơn hẳn: hỏi thăm, ôn tập thêm cho em." if d > 0
-                         else "Bài định kỳ cao hơn hẳn: ghi nhận tiến bộ hoặc xem lại các cột thường xuyên.")
+                         "Bài định kỳ thấp hơn hẳn: hỏi thăm em có gặp khó khăn gì không, ôn tập thêm cho em." if d > 0
+                         else "Bài định kỳ cao hơn hẳn: ghi nhận, động viên em; xem lại các cột thường xuyên.")
 
     # Đối chiếu danh sách toàn trường
     if danh_sach is not None and len(danh_sach):

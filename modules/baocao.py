@@ -1,4 +1,4 @@
-"""Xuất báo cáo Excel: danh sách cần xem, bảng điểm tô màu từng lớp, thống kê, tiêu chí."""
+"""Xuất báo cáo Excel: danh sách em cần quan tâm, bảng điểm tô màu từng lớp, thống kê, tiêu chí."""
 from __future__ import annotations
 
 import io
@@ -11,9 +11,9 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from .docfile import cot_diem
-from .phathien import CAN_SUA, MUC_DO, NEN_KT, THEO_DOI, Nguong, con_thieu, khoi_cua, so, theo_hoc_sinh, xep_muc
+from .phathien import CAN_SUA, MUC_DO, QUAN_TAM, THEO_DOI, Nguong, con_thieu, khoi_cua, so, theo_hoc_sinh, xep_muc
 
-NEN_MUC = {CAN_SUA: "F8C4C4", NEN_KT: "FBD8C6", THEO_DOI: "FDEBB9"}
+NEN_MUC = {CAN_SUA: "F8C4C4", QUAN_TAM: "FBD8C6", THEO_DOI: "FDEBB9"}
 VIEN = Border(*[Side(style="thin", color="C9D1DA")] * 4)
 
 
@@ -62,12 +62,12 @@ def _bang(ws, r0, tieu_de, dong, rong, giua=()):
 def xuat_excel(df: pd.DataFrame, dh: pd.DataFrame, ng: Nguong, truong: str) -> bytes:
     wb = Workbook()
     ws = wb.active
-    ws.title = "Can xem lai"
+    ws.title = "Can quan tam"
     _ghi(ws, 1, 1, truong, dam=True, vien=False).alignment = Alignment(wrap_text=False)
-    _ghi(ws, 2, 1, "DANH SÁCH HỌC SINH CẦN XEM LẠI ĐIỂM", dam=True, vien=False).alignment = Alignment(wrap_text=False)
-    _ghi(ws, 3, 1, "Đây là gợi ý để giáo viên đối chiếu, không phải kết luận điểm sai.", vien=False).alignment = Alignment(wrap_text=False)
+    _ghi(ws, 2, 1, "DANH SÁCH HỌC SINH CẦN QUAN TÂM", dam=True, vien=False).alignment = Alignment(wrap_text=False)
+    _ghi(ws, 3, 1, "Đây là dấu hiệu gợi ý để giáo viên hỏi thăm, hỗ trợ học sinh; không phải kết luận về học lực hay tâm lí của các em.", vien=False).alignment = Alignment(wrap_text=False)
     hs = theo_hoc_sinh(dh)
-    _bang(ws, 5, ["TT", "Môn", "Lớp", "STT", "Mã học sinh", "Họ và tên", "Mức độ", "Nội dung", "Gợi ý", "Kết quả đối chiếu"],
+    _bang(ws, 5, ["TT", "Môn", "Lớp", "STT", "Mã học sinh", "Họ và tên", "Mức độ", "Nội dung", "Gợi ý", "Đã trao đổi, hỗ trợ"],
           [(i, r.Mon, r.Lop, r.STT, r.MaHS, r.HoTen, str(r.MucDo), r.NoiDung, r.GoiY, "") for i, r in enumerate(hs.itertuples(), 1)],
           [6, 12, 9, 7, 14, 28, 16, 60, 44, 24], giua=(1, 3, 4, 5, 7))
     for i, m in enumerate(hs.MucDo, 6):
@@ -122,7 +122,7 @@ def xuat_excel(df: pd.DataFrame, dh: pd.DataFrame, ng: Nguong, truong: str) -> b
 
     ws = wb.create_sheet("Tieu chi")
     _bang(ws, 1, ["Tiêu chí", "Cách tính"], [
-        ("Lỗi dữ liệu", "Điểm ngoài 0–10; ô có chữ; quá 1 chữ số thập phân; ĐTB khác công thức (tổng TX + 2×GK + 3×CK) / (số TX + 5); trùng mã; không khớp danh sách trường."),
+        ("Sửa dữ liệu", "Ô có chữ; quá 1 chữ số thập phân; ĐTB khác công thức (tổng TX + 2×GK + 3×CK) / (số TX + 5); không khớp danh sách trường."),
         ("Thiếu điểm, điểm 0", "Cột đã có điểm ở ít nhất nửa lớp nhưng em còn trống; hoặc điểm bằng 0."),
         ("Khác xa mặt bằng lớp", f"|Z| > {so(ng.z)} và lệch trung bình lớp từ {so(ng.lech_toi_thieu)} điểm."),
         ("Khác các điểm còn lại của em", f"Một cột lệch từ {so(ng.lech)} điểm so với trung bình các cột còn lại."),

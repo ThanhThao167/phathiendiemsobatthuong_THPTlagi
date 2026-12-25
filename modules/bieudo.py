@@ -5,10 +5,10 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from .phathien import (CAN_SUA, DIEM_0, KHAC_LOP, KHAC_MINH, MUC_DO, NEN_KT, THEO_DOI, TX_DK, so,
+from .phathien import (CAN_SUA, DIEM_0, KHAC_LOP, KHAC_MINH, MUC_DO, QUAN_TAM, THEO_DOI, TX_DK, so,
                        xep_muc)
 
-MAU_MUC = {CAN_SUA: "#c62828", NEN_KT: "#e8703a", THEO_DOI: "#f2b01e"}
+MAU_MUC = {CAN_SUA: "#c62828", QUAN_TAM: "#e8703a", THEO_DOI: "#f2b01e"}
 XANH, CAM, CHU, LUOI = "#1f5fbf", "#b4541f", "#16243a", "#cfd9e6"
 MUC_HT = ["Tốt", "Khá", "Đạt", "Chưa đạt"]
 MAU_HT = {"Tốt": "#102e78", "Khá": "#2f6fc4", "Đạt": "#a9c8ee", "Chưa đạt": "#d9480f"}
@@ -109,7 +109,7 @@ def diem_khac_la(g: pd.DataFrame, dh: pd.DataFrame, cots: list[str]) -> go.Figur
     for m in MUC_DO:
         k = [i for i in y if ds[i]["muc"] == m]
         if k:
-            fig.add_bar(y=[i - 0.19 for i in k], x=[ds[i]["diem"] for i in k], name=f"Điểm cần xem lại ({m.lower()})", marker_color=MAU_MUC[m],
+            fig.add_bar(y=[i - 0.19 for i in k], x=[ds[i]["diem"] for i in k], name=f"Điểm khác thường ({m.lower()})", marker_color=MAU_MUC[m],
                         text=[f"<b>{ds[i]['cot']}: {so(round(ds[i]['diem'], 1))}</b>" for i in k],
                         textposition=["inside" if ds[i]["diem"] >= 2.5 else "outside" for i in k], hoverinfo="skip", **chu)
     fig.add_bar(y=[i + 0.19 for i in y], x=[d["moc"] for d in ds], name="Mức để so sánh", marker_color="#c3ccd8",
